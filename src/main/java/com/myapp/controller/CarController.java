@@ -42,7 +42,6 @@ public class CarController {
     @ResponseStatus(HttpStatus.CREATED)
     public CarDTO createCar(@Valid @RequestBody CarDTO carDTO) throws ConstraintsViolationException {
         CarDO carDO = CarMapper.makeCarDO(carDTO);
-        System.out.println("Create Car");
         return CarMapper.makeCarDTO(carService.create(carDO));
     }
 
